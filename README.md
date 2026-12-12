@@ -1,363 +1,357 @@
-# 🚨 EmergencyChain
+<p align="center">
+  <img src="docs/assets/readme/emergencychain-logo.png" alt="EmergencyChain" width="420">
+</p>
 
-### Integrated Digital System for Emergency Service Coordination
+<h1 align="center">EmergencyChain</h1>
 
-**EmergencyChain** merupakan sistem berbasis web yang dirancang untuk mengintegrasikan proses pelaporan kejadian darurat dan koordinasi penanganan antarinstansi. Sistem menghubungkan masyarakat, Petugas EmergencyChain, Instansi Penanganan, dan Rumah Sakit dalam satu platform terpusat.
+<p align="center">
+  <strong>Integrated Digital System for Emergency Service Coordination</strong>
+  <br>
+  Menghubungkan pelaporan, pencocokan sumber daya, penugasan, dan koordinasi rujukan dalam satu alur digital.
+</p>
 
-![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-8.5-777BB4?style=flat-square&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-8.4-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwindcss&logoColor=white)
-![Status](https://img.shields.io/badge/Status-In_Development-orange?style=flat-square)
+<p align="center">
+  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 13">
+  <img src="https://img.shields.io/badge/PHP-8.4%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.4+">
+  <img src="https://img.shields.io/badge/PostgreSQL-17-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL 17">
+  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Compose">
+</p>
+
+<p align="center">
+  <a href="#tentang-emergencychain">Tentang</a> •
+  <a href="#preview-aplikasi">Preview</a> •
+  <a href="#workflow-sistem">Workflow</a> •
+  <a href="#fitur-utama">Fitur</a> •
+  <a href="#technology-stack">Technology Stack</a> •
+  <a href="#quick-start">Quick Start</a> •
+  <a href="#batasan-sistem">Batasan</a> •
+  <a href="#development-team">Tim</a>
+</p>
 
 ---
 
-## 📖 Tentang Proyek
+## Tentang EmergencyChain
 
-EmergencyChain dikembangkan untuk mendukung koordinasi penanganan kejadian darurat melalui proses digital yang terintegrasi.
+**EmergencyChain** adalah aplikasi web untuk mendukung koordinasi penanganan kejadian darurat yang melibatkan masyarakat, Petugas EmergencyChain, instansi penanganan, dan rumah sakit.
 
-Pelapor dapat mengirimkan informasi kejadian beserta lokasi dan kebutuhan penanganan. Sistem dirancang untuk melakukan pencocokan sumber daya (*Resource Matching*), membuat penugasan (*Assignment*), serta melakukan pencocokan rumah sakit (*Hospital Matching*) secara otomatis sesuai kondisi kejadian.
+Dalam proses konvensional, informasi kejadian, kebutuhan unit, penugasan, dan rujukan dapat tersebar pada beberapa pihak. EmergencyChain dikembangkan untuk menghubungkan proses tersebut melalui satu platform terpusat, sehingga perkembangan laporan dan penanganannya dapat dipantau berdasarkan peran masing-masing pengguna.
 
-Petugas EmergencyChain bertugas memantau perkembangan kasus dan memperbaiki informasi kejadian apabila diperlukan. Instansi Penanganan dan Rumah Sakit dapat menerima penugasan atau rujukan serta memperbarui status penanganan melalui sistem.
+Sistem mendukung pelaporan kejadian, pencocokan kebutuhan dengan sumber daya yang tersedia (*Resource Matching*), pembuatan penugasan (*Assignment*), pemantauan status penanganan, serta pencarian dan koordinasi rujukan rumah sakit (*Hospital Matching*).
 
-> **Catatan:** EmergencyChain merupakan prototipe akademik untuk mata kuliah Pembangunan Perangkat Lunak. Sistem belum terhubung dengan layanan darurat resmi dan tidak ditujukan untuk digunakan pada situasi darurat nyata.
+> **Project notice:** EmergencyChain merupakan prototipe akademik yang dikembangkan untuk mata kuliah Praktik Pengembangan Perangkat Lunak (PPL). Sistem ini tidak terhubung dengan layanan darurat resmi dan tidak boleh digunakan sebagai pengganti layanan darurat dalam situasi nyata.
 
-## ✨ Fitur Utama
+## Preview Aplikasi
 
-| Fitur | Deskripsi | Target Sprint |
-|---|---|---|
-| Authentication & Authorization | Login, registrasi Pelapor, logout, dan hak akses berdasarkan role | Sprint 1 |
-| Emergency Case Reporting | Pelaporan kejadian dengan lokasi GPS atau input manual | Sprint 1 |
-| Emergency Case Management | Pemantauan dan koreksi informasi kasus oleh Petugas EC | Sprint 1 |
-| Resource Matching | Pencocokan otomatis kebutuhan penanganan dengan resource yang tersedia | Sprint 2 |
-| Assignment Management | Penugasan otomatis serta konfirmasi penerimaan atau penolakan oleh instansi | Sprint 2 |
-| Emergency Status Tracking | Pemantauan perkembangan status penanganan | Sprint 2 |
-| Hospital Matching | Pencocokan rumah sakit berdasarkan kebutuhan, lokasi, fasilitas, dan kapasitas | Sprint 2 |
-| Victim Reception | Pengelolaan penerimaan korban dan status penanganan rumah sakit | Sprint 3 |
-| Real-time Updates | Sinkronisasi informasi dashboard melalui polling berkala | Sprint 3 |
-| Dashboard & History | Ringkasan operasional dan riwayat penanganan | Sprint 3 |
+Berikut merupakan tampilan awal aplikasi EmergencyChain pada halaman login.
 
-## 👥 User Roles
+<p align="center">
+  <img src="docs/assets/readme/login-page.png" alt="Halaman login EmergencyChain" width="100%">
+</p>
 
-EmergencyChain memiliki empat kategori pengguna:
+<p align="center">
+  <sub>Halaman login EmergencyChain</sub>
+</p>
 
-**1. Pelapor**
+## Workflow Sistem
 
-Masyarakat yang melakukan registrasi, membuat laporan Emergency Case, dan memantau perkembangan penanganan laporan miliknya.
+Alur EmergencyChain dimulai ketika Pelapor mengirimkan laporan kejadian. Setelah laporan divalidasi dan disimpan, sistem mengidentifikasi kebutuhan penanganan, mencocokkan kebutuhan tersebut dengan sumber daya yang tersedia, lalu membentuk Assignment untuk unit yang sesuai.
 
-**2. Petugas EmergencyChain**
+Apabila kasus membutuhkan penanganan medis lanjutan atau rujukan, sistem melanjutkan proses *Hospital Matching*. Rumah sakit memberikan respons terhadap permintaan rujukan, sementara instansi menjalankan penanganan di lapangan. Perkembangan kasus dipantau sampai seluruh penugasan terkait selesai.
 
-Petugas yang memantau informasi dan perkembangan Emergency Case, serta melakukan koreksi data apabila diperlukan. Proses matching dan assignment dijalankan secara otomatis oleh sistem.
+<p align="center">
+  <img src="docs/assets/readme/workflow-emergencychain.jpeg" alt="Diagram workflow EmergencyChain" width="100%">
+</p>
 
-**3. Instansi Penanganan**
+<p align="center">
+  <sub>Diagram metodologi sistem EmergencyChain.</sub>
+</p>
 
-Instansi terkait, seperti ambulans, kepolisian, pemadam kebakaran, dan BPBD, yang menerima penugasan serta memperbarui status penanganan kejadian.
+### Tahapan proses
 
-**4. Rumah Sakit**
+1. **Pelaporan Kejadian** — Pelapor mengirimkan informasi kejadian, kondisi, kebutuhan penanganan, dan lokasi.
+2. **Validasi Emergency Case** — Sistem menyimpan laporan untuk dipantau dan diproses lebih lanjut oleh Petugas EC.
+3. **Resource Matching** — Sistem mencocokkan jenis kebutuhan dengan resource yang tersedia berdasarkan jenis resource dan jarak.
+4. **Assignment Otomatis** — Sistem membuat penugasan kepada unit yang memenuhi kriteria. Jika hanya sebagian jenis resource tersedia, penugasan yang berhasil tetap dapat dibuat sementara kebutuhan yang belum terpenuhi tetap dipantau.
+5. **Penanganan Instansi** — Instansi menerima penugasan dan memperbarui status proses penanganan.
+6. **Hospital Matching (jika diperlukan)** — Sistem mencari kandidat rumah sakit berdasarkan kebutuhan dan informasi ketersediaan yang tersimpan.
+7. **Konfirmasi Rumah Sakit** — Rumah sakit dapat menerima atau menolak permintaan rujukan. Jika kandidat tidak dapat menerima, proses dapat dilanjutkan ke kandidat berikutnya sesuai alur aplikasi.
+8. **Status dan Penyelesaian** — Perkembangan kasus dan riwayat penanganan dipantau hingga seluruh Assignment terkait selesai.
 
-Pihak rumah sakit yang menerima permintaan rujukan, mengonfirmasi penerimaan atau penolakan, dan memperbarui perkembangan penanganan korban.
+## Aktor dan Fitur Utama
 
-## 🛠️ Technology Stack
+EmergencyChain memiliki empat kategori pengguna dengan hak akses dan tanggung jawab yang berbeda.
 
-| Category | Technology |
+### 1. Pelapor
+
+Pengguna masyarakat yang membuat laporan kejadian dan memantau perkembangan laporan miliknya.
+
+- Registrasi dan login akun Pelapor.
+- Membuat laporan Emergency Case.
+- Mengisi jenis kejadian, kondisi, kebutuhan, dan lokasi.
+- Menggunakan lokasi GPS browser atau memasukkan lokasi secara manual.
+- Melihat status dan detail perkembangan laporan.
+- Menerima notifikasi terkait laporan.
+
+### 2. Petugas EmergencyChain (Petugas EC)
+
+Petugas yang memantau dan mengoordinasikan proses penanganan Emergency Case.
+
+- Melihat ringkasan kasus melalui dashboard.
+- Memantau daftar dan detail Emergency Case.
+- Memeriksa serta memperbarui informasi kasus sesuai kewenangan.
+- Memantau hasil Resource Matching dan Assignment.
+- Memantau proses Hospital Matching dan status rujukan.
+- Menerima notifikasi terkait perkembangan kasus dan penanganan.
+
+> Resource Matching dan pembentukan Assignment dirancang berjalan otomatis berdasarkan aturan sistem. Petugas EC berperan memantau dan mengoordinasikan hasil proses tersebut.
+
+### 3. Instansi Penanganan
+
+Instansi yang menyediakan unit atau sumber daya untuk menangani kejadian, seperti ambulans, kepolisian, dan pemadam kebakaran.
+
+- Mengelola data unit/resource milik instansi.
+- Memperbarui ketersediaan unit.
+- Melihat daftar dan detail Assignment.
+- Memperbarui status penugasan dan penanganan.
+- Melihat informasi serta riwayat penanganan yang relevan.
+- Menerima notifikasi penugasan dan pembaruan status.
+
+### 4. Rumah Sakit
+
+Pengguna rumah sakit yang terlibat dalam proses rujukan dan penanganan korban.
+
+- Melihat permintaan rujukan yang masuk.
+- Menerima atau menolak permintaan rujukan.
+- Melihat informasi pasien yang dirujuk.
+- Mengelola perkembangan status penanganan pasien.
+- Melihat riwayat penanganan pasien.
+- Menerima notifikasi terkait permintaan dan pembaruan rujukan.
+
+### Fitur lintas modul
+
+| Fitur | Keterangan |
 |---|---|
-| Backend Framework | Laravel 13 |
-| Programming Language | PHP 8.5 |
-| Database | MySQL 8.4 LTS |
-| Object-Relational Mapping | Laravel Eloquent ORM |
-| Frontend | Laravel Blade, HTML, JavaScript |
-| Styling | Tailwind CSS |
-| Asset Bundler | Vite |
-| Maps | Leaflet.js & OpenStreetMap |
-| Geolocation | Browser Geolocation API |
-| Distance Calculation | Haversine Formula |
-| Real-time Updates | Periodic Polling |
-| Unit & Integration Testing | PHPUnit |
-| BDD & E2E Testing | Playwright + playwright-bdd |
-| Code Formatting | Laravel Pint |
-| Continuous Integration | GitHub Actions |
-| Version Control | Git & GitHub |
+| Authentication & Authorization | Login, registrasi Pelapor, logout, dan pembatasan akses berdasarkan role. |
+| Emergency Case Reporting | Pelaporan kejadian dengan informasi kebutuhan dan lokasi. |
+| Emergency Case Management | Pemantauan serta pengelolaan informasi kasus oleh Petugas EC. |
+| Resource Management | Pengelolaan unit/resource dan status ketersediaannya. |
+| Resource Matching | Pencocokan kebutuhan kejadian dengan resource berdasarkan kriteria sistem, termasuk penanganan kebutuhan yang belum terpenuhi (*Partial Assignment*). |
+| Assignment Management | Pembentukan dan pemantauan penugasan unit. |
+| Emergency Status Tracking | Pemantauan perkembangan status Emergency Case dan Assignment. |
+| Hospital Matching & Referral | Pencarian kandidat rumah sakit dan pengelolaan respons rujukan. |
+| Patient Management | Pengelolaan penerimaan, status, dan riwayat penanganan pasien. |
+| Notification | Penyampaian informasi dan pembaruan melalui notifikasi dalam aplikasi. |
+| Dashboard & Monitoring | Ringkasan dan pemantauan informasi berdasarkan role. |
 
-## 🏗️ Project Architecture
+## Technology Stack
 
-EmergencyChain menggunakan pendekatan **Modular Monolith** dengan pemisahan tanggung jawab berdasarkan konsep *Boundary–Control–Entity (BCE)*.
+EmergencyChain dikembangkan menggunakan teknologi berikut.
 
-- **Boundary:** antarmuka, Blade templates, dan penanganan interaksi HTTP.
-- **Control:** controller, service, dan proses bisnis sistem.
-- **Entity:** Eloquent Models dan relasi database.
+| Kategori | Teknologi | Peran |
+|---|---|---|
+| Backend Framework | Laravel 13 | Routing, controller, autentikasi, validasi, dan proses bisnis. |
+| Programming Language | PHP 8.4+ | Implementasi backend. |
+| Database | PostgreSQL 17 | Penyimpanan data aplikasi. |
+| ORM | Laravel Eloquent ORM | Interaksi model dan relasi database. |
+| Frontend | Laravel Blade, HTML, JavaScript | Antarmuka dan interaksi pengguna. |
+| CSS Framework | Tailwind CSS 4 | Styling dan layout antarmuka. |
+| Asset Bundler | Vite 7 | Pengelolaan dan build aset frontend. |
+| Map Library | Leaflet.js | Visualisasi peta dan marker lokasi. |
+| Map Data | OpenStreetMap | Penyedia tile peta. |
+| Geolocation | Browser Geolocation API | Pengambilan koordinat perangkat dengan izin pengguna. |
+| Distance Calculation | Haversine Formula | Perhitungan jarak antar koordinat. |
+| Containerization | Docker & Docker Compose | Menjalankan aplikasi dan database pada lingkungan terkontainerisasi. |
+| E2E Testing | Playwright | Otomatisasi pengujian melalui browser. |
+| BDD | playwright-bdd & Gherkin | Penulisan skenario pengujian berbasis perilaku. |
+| Backend Testing | PHPUnit / Laravel Test | Pengujian aplikasi Laravel. |
+| Code Formatting | Laravel Pint | Pemeriksaan konsistensi format kode. |
+| Deployment | Coolify | Pengelolaan deployment aplikasi. |
+| Version Control | Git & GitHub | Kolaborasi dan pengelolaan source code. |
 
-Struktur proyek dirancang agar fitur dapat dikembangkan secara bertahap, tetap mudah diuji, dan dapat dipelihara oleh seluruh anggota tim.
+Versi minor dan patch mengikuti dependency serta konfigurasi yang tersedia pada repository.
 
-### Directory Structure
+### Partial Assignment
 
-```text
-EmergencyChain/
-├── app/
-│   ├── Http/
-│   │   ├── Controllers/
-│   │   │   ├── Auth/
-│   │   │   ├── Pelapor/
-│   │   │   ├── PetugasEC/
-│   │   │   ├── Instansi/
-│   │   │   └── RumahSakit/
-│   │   ├── Middleware/
-│   │   └── Requests/
-│   ├── Models/
-│   ├── Services/
-│   │   ├── EmergencyCase/
-│   │   ├── Matching/
-│   │   ├── Assignment/
-│   │   └── Hospital/
-│   ├── Jobs/
-│   ├── Events/
-│   └── Policies/
-├── database/
-│   ├── migrations/
-│   ├── factories/
-│   └── seeders/
-├── resources/
-│   ├── views/
-│   ├── css/
-│   └── js/
-├── routes/
-├── tests/
-│   ├── Unit/
-│   ├── Feature/
-│   └── e2e/
-│       ├── features/
-│       ├── steps/
-│       └── fixtures/
-├── docs/
-│   ├── requirements/
-│   ├── diagrams/
-│   ├── decisions/
-│   └── testing/
-├── .github/
-│   └── workflows/
-└── README.md
-```
+EmergencyChain mendukung penanganan parsial ketika tidak semua jenis resource yang dibutuhkan tersedia pada saat matching. Assignment untuk resource yang tersedia tetap dapat diproses, sedangkan kebutuhan yang belum terpenuhi tetap dipantau. Status Emergency Case diselesaikan setelah seluruh Assignment yang terkait mencapai status selesai.
 
-## 🚀 Getting Started
+## Arsitektur Sistem
 
-Bagian berikut digunakan untuk menyiapkan lingkungan pengembangan lokal.
+EmergencyChain menggunakan arsitektur aplikasi Laravel dengan pola **Model–View–Controller (MVC)** dan pemisahan logika bisnis ke dalam service.
+
+- **Model** — merepresentasikan entitas, data, dan relasi database.
+- **View** — menyajikan antarmuka menggunakan Laravel Blade dan Tailwind CSS.
+- **Controller** — menangani HTTP request, validasi, serta koordinasi proses aplikasi.
+- **Service** — mengelola logika bisnis, seperti Resource Matching, Assignment, Hospital Matching, dan Notification.
+- **Migration & Seeder** — mengelola struktur database serta data awal untuk kebutuhan aplikasi.
+
+Pemisahan tersebut membantu menjaga tanggung jawab setiap komponen agar pengembangan dan pengujian modul lebih terstruktur.
+
+## Quick Start
+
+Panduan berikut ditujukan untuk menyiapkan **lingkungan lokal dari clean install** menggunakan Docker Compose.
 
 ### Prerequisites
 
 Pastikan perangkat telah memiliki:
 
-- PHP 8.3 atau lebih baru yang kompatibel dengan Laravel 13
-- Composer
-- Node.js dan npm
-- MySQL Server
 - Git
+- Docker Desktop
+- Docker Compose V2
+- Koneksi internet untuk mengambil dependency dan image Docker
 
-### Clone Repository
+Untuk pengembangan frontend atau menjalankan BDD langsung dari host, siapkan juga Node.js dan npm.
+
+### 1. Clone repository
 
 ```bash
 git clone https://github.com/AgilePemdigi-2026/EmergencyChain.git
 cd EmergencyChain
 ```
 
-### Install Dependencies
+### 2. Siapkan environment
 
-```bash
-composer install
-npm install
-```
+Buat file environment lokal dari template yang tersedia.
 
-### Environment Configuration
-
-Salin konfigurasi environment:
-
-```bash
-cp .env.example .env
-```
-
-Untuk Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
 Copy-Item .env.example .env
+Copy-Item .env.docker.example .env.docker
 ```
 
-Generate application key:
+**Linux / macOS:**
 
 ```bash
-php artisan key:generate
+cp .env.example .env
+cp .env.docker.example .env.docker
 ```
 
+Sesuaikan konfigurasi lokal berdasarkan template repository. Untuk koneksi PostgreSQL di jaringan Docker, konfigurasi database menggunakan service host `db` dan port internal `5432`.
 
-### Database Setup — Supabase PostgreSQL
+Pastikan nilai database lokal pada konfigurasi aplikasi dan Docker konsisten. Jangan memasukkan kredensial production ke konfigurasi lokal.
 
-EmergencyChain menggunakan Supabase PostgreSQL
-sebagai database bersama untuk pengembangan.
+> **Security:** File `.env` dan `.env.docker` berisi konfigurasi lokal. Jangan mengunggah kredensial, password, atau `APP_KEY` ke repository.
 
-Konfigurasi koneksi database:
+### 3. Build Docker image
 
-1. Pastikan ekstensi PHP pdo_pgsql dan intl aktif.
-2. Salin .env.example menjadi .env.
-3. Isi DB_HOST, DB_USERNAME, dan DB_PASSWORD
-   berdasarkan Connection Parameters Supabase.
-4. Gunakan Session Pooler pada port 5432.
-5. Gunakan DB_SCHEMA=emergency_chain.
-6. Jalankan php artisan config:clear.
-7. Uji koneksi menggunakan php artisan db:show.
+Jalankan dari root repository:
 
-Catatan:
-- Jangan mengunggah file .env ke GitHub.
-- Jangan menjalankan migrate:fresh pada database bersama.
-- Migration dan Seeder dijalankan setelah
-  rancangan skema aplikasi disepakati tim.
-- Akses ke port database dapat dibatasi
-  oleh konfigurasi jaringan yang digunakan.
-
-
-### Run Application
-
-Jalankan Laravel:
-
-```bash
-php artisan serve
+```powershell
+docker compose --env-file .env.docker -f compose.yaml -f compose.local.yaml build
 ```
 
-Di terminal lain, jalankan Vite:
+### 4. Jalankan seluruh service
 
-```bash
-npm run dev
+```powershell
+docker compose --env-file .env.docker -f compose.yaml -f compose.local.yaml up -d
 ```
 
-Aplikasi biasanya dapat diakses melalui:
+Service yang digunakan:
+
+| Service | Fungsi |
+|---|---|
+| `web` | Aplikasi Laravel yang disajikan melalui Apache. |
+| `db` | Database PostgreSQL. |
+| `worker` | Menjalankan proses Laravel queue worker. |
+
+### 5. Generate application key
+
+```powershell
+docker compose --env-file .env.docker -f compose.yaml -f compose.local.yaml exec web php artisan key:generate
+```
+
+### 6. Jalankan migration dan seeder
+
+Untuk **database lokal baru yang masih kosong**, jalankan:
+
+```powershell
+docker compose --env-file .env.docker -f compose.yaml -f compose.local.yaml exec web php artisan migrate --seed
+```
+
+Perintah tersebut menjalankan migration dan `DatabaseSeeder` untuk menyiapkan struktur serta data awal aplikasi.
+
+> **Peringatan:** Langkah ini ditujukan untuk database lokal baru. Jangan menjalankan seeder berulang kali pada database yang telah berisi data tanpa memeriksa efeknya. Jangan menjalankan `migrate:fresh`, `db:wipe`, atau menghapus volume database untuk sekadar memperbaiki instalasi.
+
+### 7. Bersihkan cache Laravel
+
+```powershell
+docker compose --env-file .env.docker -f compose.yaml -f compose.local.yaml exec web php artisan optimize:clear
+```
+
+### 8. Periksa service
+
+```powershell
+docker compose --env-file .env.docker -f compose.yaml -f compose.local.yaml ps
+```
+
+Jika seluruh service berjalan, aplikasi lokal dapat diakses melalui:
 
 ```text
-http://127.0.0.1:8000
+http://127.0.0.1:8080
 ```
 
-> **Development Note:** Konfigurasi MySQL, migration EmergencyChain, seeder, dan testing sedang disiapkan selama tahap Pre-Sprint. Instruksi terkait dapat digunakan sepenuhnya setelah konfigurasi tersebut selesai.
+### Perintah Docker yang berguna
 
-## 🧪 Software Testing
+Semua perintah dijalankan dari root repository.
 
-Pengujian dirancang berdasarkan user story, acceptance criteria, dan kebutuhan fungsional dalam Software Requirements Specification (SRS).
+**Melihat log aplikasi:**
 
-### Testing Strategy
-
-| Testing | Tools | Purpose |
-|---|---|---|
-| Unit Testing | PHPUnit | Menguji logika individual, perhitungan jarak, dan matching |
-| Integration Testing | PHPUnit | Menguji interaksi antar komponen backend dan database |
-| BDD Testing | playwright-bdd | Menguji skenario Given, When, Then |
-| End-to-End Testing | Playwright | Menguji alur pengguna melalui browser |
-| Code Formatting | Laravel Pint | Menjaga konsistensi gaya kode |
-| CI | GitHub Actions | Otomatisasi pemeriksaan dan pengujian kode |
-
-Contoh skenario BDD:
-
-```gherkin
-Feature: Login EmergencyChain
-
-  Scenario: Pelapor berhasil login
-    Given Pelapor memiliki akun terdaftar
-    And Pelapor berada pada halaman login
-    When Pelapor memasukkan kredensial yang benar
-    And Pelapor menekan tombol Login
-    Then Pelapor diarahkan ke dashboard Pelapor
+```powershell
+docker compose --env-file .env.docker -f compose.yaml -f compose.local.yaml logs --tail=100 web
 ```
 
-### Testing Commands
+**Melihat log worker:**
 
-Pengujian dasar Laravel:
-
-```bash
-php artisan test
+```powershell
+docker compose --env-file .env.docker -f compose.yaml -f compose.local.yaml logs --tail=100 worker
 ```
 
-Pemeriksaan format kode:
+**Menjalankan Artisan:**
 
-```bash
-./vendor/bin/pint --test
+```powershell
+docker compose --env-file .env.docker -f compose.yaml -f compose.local.yaml exec web php artisan route:list
 ```
 
-Pengujian BDD dan Playwright akan dilengkapi setelah konfigurasi `playwright-bdd`, step definitions, dan test environment selesai.
+**Menghentikan service tanpa menghapus data database:**
 
-## 📅 Development Roadmap
-
-EmergencyChain dikembangkan menggunakan pendekatan Agile melalui tiga sprint.
-
-| Phase | Scope | Status |
-|---|---|---|
-| Pre-Sprint | Environment, repository, project structure, database, dan testing setup | In Progress |
-| Sprint 1 | Authentication, registration, master data, emergency reporting, case management | Planned |
-| Sprint 2 | Resource Matching, Assignment, status tracking, Hospital Matching | Planned |
-| Sprint 3 | Victim Reception, real-time updates, dashboard, handling history | Planned |
-
-## 🌿 Git Workflow
-
-Setiap pengembangan dilakukan melalui branch terpisah dengan format:
-
-```text
-main
-feature/nama-fitur
-fix/nama-bug
-chore/nama-pekerjaan
+```powershell
+docker compose --env-file .env.docker -f compose.yaml -f compose.local.yaml down
 ```
 
-Alur kolaborasi:
+> Hindari `docker compose down -v` karena opsi `-v` dapat menghapus volume database.
 
-1. Buat branch berdasarkan tugas atau fitur.
-2. Kembangkan fitur sesuai sprint backlog.
-3. Jalankan pengujian sebelum melakukan commit.
-4. Push branch ke GitHub.
-5. Buat Pull Request menuju `main`.
-6. Lakukan code review dan pemeriksaan otomatis.
-7. Merge setelah perubahan dinyatakan siap.
+## Batasan Sistem
 
-## 📐 Software Quality
+EmergencyChain dikembangkan sebagai prototipe akademik. Beberapa batasan yang perlu diperhatikan:
 
-Pengembangan EmergencyChain mengacu pada sembilan karakteristik kualitas dalam ISO/IEC 25010:
+1. **Data resource bersifat terbatas.** Nama unit, jumlah personel, kapasitas operasional, dan ketersediaan unit menggunakan data yang disiapkan untuk kebutuhan proyek atau simulasi. Data tersebut tidak otomatis merepresentasikan kondisi lapangan terkini.
+2. **Data kapasitas rumah sakit bergantung pada input.** Ketersediaan tempat tidur dan kapasitas rumah sakit mengikuti data yang tersimpan pada sistem, bukan integrasi otomatis dengan sistem informasi rumah sakit.
+3. **Matching bergantung pada kualitas data.** Hasil Resource Matching dan Hospital Matching dipengaruhi oleh kelengkapan, ketepatan, dan pembaruan data lokasi serta ketersediaan resource.
+4. **Informasi lokasi membutuhkan dukungan perangkat.** Pengambilan GPS bergantung pada izin browser, perangkat, dan ketersediaan layanan lokasi. Tampilan peta membutuhkan koneksi internet untuk memuat tile OpenStreetMap.
 
-- Functional Suitability
-- Performance Efficiency
-- Compatibility
-- Interaction Capability
-- Reliability
-- Security
-- Maintainability
-- Flexibility
-- Safety
+## Development Team
 
-Pemenuhan karakteristik tersebut akan dievaluasi melalui pengujian fungsional, pengujian nonfungsional, code review, dan dokumentasi hasil pengembangan.
+- **Program Studi:** Sistem Informasi
+- **Fakultas:** Sains dan Teknologi
+- **Universitas:** Universitas Airlangga
 
-## 📚 Documentation
+**Anggota Tim:**
+- Veriska Zidane Haqiqi
+- Lintang Hassya Arundaya W.
+- Isyana Azhara Fajrizqi
 
-Dokumentasi proyek disimpan pada folder `docs/`:
+## Repository
 
-| Directory | Contents |
-|---|---|
-| `docs/requirements/` | SRS, perubahan requirement, dan acceptance criteria |
-| `docs/diagrams/` | Diagram perancangan sistem |
-| `docs/decisions/` | Keputusan arsitektur dan teknologi |
-| `docs/testing/` | Rencana pengujian dan bukti hasil testing |
+Laporan hasil eksekusi pengujian otomatis yang tersimpan di repository dapat dilihat pada folder `playwright-reports/`.
 
-SRS versi awal menjadi baseline. Penyesuaian requirement akan dicatat dan didokumentasikan selama pelaksanaan sprint.
+Source code dan perkembangan proyek tersedia pada GitHub:
 
-## 👨‍💻 Development Team
-
-**Kelompok 5 — Pembangunan Perangkat Lunak**
-
-Program Studi S1 Sistem Informasi  
-Fakultas Sains dan Teknologi  
-Universitas Airlangga
-
-| NIM | Anggota |
-|---|---|
-| 187241009 | Veriska Zidane Haqiqi |
-| 187241016 | Lintang Hassya Arundaya W. |
-| 187241068 | Isyana Azhara Fajrizqi |
-
-## 📄 Project Notice
-
-EmergencyChain dikembangkan sebagai proyek pembelajaran akademik. Seluruh data kejadian, resource, instansi, dan rumah sakit yang digunakan selama pengembangan merupakan data simulasi atau data pengujian yang sesuai dengan kebutuhan proyek.
-
-Sistem tidak boleh digunakan sebagai pengganti layanan darurat resmi.
+[AgilePemdigi-2026 / EmergencyChain](https://github.com/AgilePemdigi-2026/EmergencyChain)
 
 ---
 
-**EmergencyChain — Connecting Emergency Reports with Coordinated Response.**
+<p align="center">
+  <strong>EmergencyChain</strong>
+  <br>
+  <em>Connecting Emergency Reports with Coordinated Response.</em>
+</p>
