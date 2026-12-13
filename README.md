@@ -262,15 +262,48 @@ docker compose --env-file .env.docker -f compose.yaml -f compose.local.yaml exec
 
 ### 6. Jalankan migration dan seeder
 
-Untuk **database lokal baru yang masih kosong**, jalankan:
+Untuk database lokal baru yang masih kosong, jalankan perintah berikut:
 
 ```powershell
 docker compose --env-file .env.docker -f compose.yaml -f compose.local.yaml exec web php artisan migrate --seed
 ```
 
-Perintah tersebut menjalankan migration dan `DatabaseSeeder` untuk menyiapkan struktur serta data awal aplikasi.
+Perintah tersebut menjalankan seluruh migration dan `DatabaseSeeder` untuk menyiapkan struktur database serta data awal aplikasi.
 
-> **Peringatan:** Langkah ini ditujukan untuk database lokal baru. Jangan menjalankan seeder berulang kali pada database yang telah berisi data tanpa memeriksa efeknya. Jangan menjalankan `migrate:fresh`, `db:wipe`, atau menghapus volume database untuk sekadar memperbaiki instalasi.
+Pada lingkungan lokal (`APP_ENV=local`), `DatabaseSeeder` menjalankan dua seeder:
+
+1. **MasterDataSeeder** – menyiapkan data master awal aplikasi, termasuk data instansi, rumah sakit, resource, dan akun demo bawaan.
+2. **SurabayaMasterDataSeeder** – menambahkan data master instansi, resource, rumah sakit, serta akun pengguna untuk lima wilayah Surabaya, yaitu Surabaya Utara, Selatan, Timur, Barat, dan Pusat.
+
+`SurabayaMasterDataSeeder` hanya dapat dijalankan pada environment lokal. Seeder ini tidak ditujukan untuk environment production.
+
+> **Peringatan:** Langkah ini ditujukan untuk database lokal baru. Jangan menjalankan seeder berulang kali pada database yang telah berisi data tanpa memeriksa efeknya. Seeder menggunakan mekanisme `firstOrCreate()`, sehingga data yang sudah ditemukan tidak otomatis diperbarui, termasuk password akun yang sudah terdaftar.
+
+Jangan menjalankan `migrate:fresh`, `db:wipe`, atau menghapus volume database hanya untuk memperbaiki instalasi.
+
+### Memperbarui Master Data Lokal
+
+Apabila terdapat perubahan pada source code seeder setelah Docker image dibuat, lakukan build ulang pada service `web` agar perubahan tersebut diterapkan ke dalam container.
+
+```powershell
+docker compose --env-file .env.docker -f compose.yaml -f compose.local.yaml build web
+```
+
+Jalankan kembali service `web`:
+
+```powershell
+docker compose --env-file .env.docker -f compose.yaml -f compose.local.yaml up -d --no-deps web
+```
+
+Setelah container menggunakan image terbaru, jalankan seeder yang diperlukan:
+
+```powershell
+docker compose --env-file .env.docker -f compose.yaml -f compose.local.yaml exec web php artisan db:seed --class=SurabayaMasterDataSeeder
+```
+
+Perintah `db:seed` hanya menjalankan seeder tanpa mengulang migration.
+
+**Catatan:** Build ulang diperlukan ketika source code seeder berubah karena perubahan tersebut belum otomatis tersedia di dalam Docker image. Selain itu, mekanisme `firstOrCreate()` tidak memperbarui data yang sudah ada. Perubahan email atau password akun yang telah terdaftar memerlukan pembaruan data secara terpisah.
 
 ### 7. Bersihkan cache Laravel
 
