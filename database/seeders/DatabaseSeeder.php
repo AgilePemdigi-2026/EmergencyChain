@@ -11,8 +11,16 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
+        // Data master dan akun demo awal.
         $this->call([
             MasterDataSeeder::class,
         ]);
+
+        // Master data tambahan untuk instalasi lokal.
+        if (app()->environment('local')) {
+            $this->call([
+                SurabayaMasterDataSeeder::class,
+            ]);
+        }
     }
 }
